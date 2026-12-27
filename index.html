@@ -758,6 +758,8 @@
 
             } catch (error) {
                 console.error('EmailJS Error:', error);
+                console.log('Error Status:', error.status);
+                console.log('Error Text:', error.text);
 
                 formStatus.textContent = 'Failed to send message. Please try again.';
                 formStatus.classList.add('text-red-600');
