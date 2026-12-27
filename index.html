@@ -1,17 +1,25 @@
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rizqi Fauzan — 2D Artist & Digital Modeler</title>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
     <!-- Google Fonts: Space Grotesk & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- EmailJS -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
     <!-- Three.js Library & Controls -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -19,7 +27,6 @@
 
     <!-- ==================================================================== -->
     <!-- [BLOCK 1: STYLESHEET & DESIGN TOKENS]                                -->
-    <!-- Edit typography, custom background grid, scrollbar, and animations  -->
     <!-- ==================================================================== -->
     <script>
         tailwind.config = {
@@ -39,41 +46,44 @@
             }
         }
     </script>
+
     <style>
-        /* BASE STYLES */
         body {
             font-family: 'Inter', sans-serif;
             background-color: #ffffff;
             color: #0f172a;
         }
+
         h1, h2, h3, h4, h5, h6, .font-heading {
             font-family: 'Space Grotesk', sans-serif;
         }
 
-        /* BACKGROUND GRID PATTERN */
         .grid-pattern {
             background-size: 40px 40px;
-            background-image: 
+            background-image:
                 linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
         }
 
-        /* CUSTOM SCROLLBAR */
         ::-webkit-scrollbar {
             width: 8px;
         }
+
         ::-webkit-scrollbar-track {
             background: #f1f5f9;
         }
+
         ::-webkit-scrollbar-thumb {
             background: #cbd5e1;
             border-radius: 4px;
         }
+
         ::-webkit-scrollbar-thumb:hover {
             background: #94a3b8;
         }
     </style>
 </head>
+
 <body class="bg-white text-slate-900 selection:bg-slate-900 selection:text-white antialiased">
 
     <!-- ==================================================================== -->
@@ -88,7 +98,6 @@
                 <span class="font-heading font-bold text-xl tracking-tight text-slate-900">Muhammad Rizqi Fauzan Ramadhan</span>
             </a>
 
-            <!-- Desktop Nav -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
                 <a href="#work" class="hover:text-slate-900 transition-colors">Portfolio</a>
                 <a href="#inspector" class="hover:text-slate-900 transition-colors">3D Inspector</a>
@@ -103,13 +112,11 @@
                 </a>
             </div>
 
-            <!-- Mobile Menu Toggle -->
             <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:text-slate-900 focus:outline-none" aria-label="Toggle Navigation">
                 <i class="fa-solid fa-bars text-xl"></i>
             </button>
         </div>
 
-        <!-- Mobile Nav Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-6 py-6 space-y-4">
             <a href="#work" class="block text-base font-medium text-slate-700 hover:text-slate-900">Portfolio</a>
             <a href="#inspector" class="block text-base font-medium text-slate-700 hover:text-slate-900">3D Inspector</a>
@@ -130,10 +137,8 @@
     <main class="pt-20">
         <section class="relative min-h-[90vh] grid-pattern flex items-center border-b border-slate-200 overflow-hidden py-16 lg:py-0">
             <div class="max-w-7xl mx-auto px-6 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Hero Text -->
+
                 <div class="lg:col-span-6 space-y-8 z-10">
-                    
                     <div class="space-y-4">
                         <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold font-heading tracking-tight leading-none text-slate-950">
                             CRAFTING <br/>
@@ -144,7 +149,6 @@
                         </p>
                     </div>
 
-                    <!-- Call To Actions -->
                     <div class="flex flex-wrap items-center gap-4 pt-2">
                         <a href="#work" class="px-7 py-3.5 rounded-lg bg-slate-950 text-white font-semibold text-sm uppercase tracking-wider hover:bg-slate-800 transition-all shadow-md hover:shadow-lg flex items-center gap-2">
                             <span>Explore Portfolio</span>
@@ -157,14 +161,11 @@
                     </div>
                 </div>
 
-                <!-- Hero Profile Photo Box -->
                 <div class="lg:col-span-6 relative">
                     <div class="relative w-full aspect-square max-w-md sm:max-w-lg mx-auto bg-slate-100 rounded-2xl border border-slate-300/80 shadow-2xl overflow-hidden p-2">
                         <div class="w-full h-full rounded-xl bg-slate-200 relative overflow-hidden group">
-                            <!-- Replace 'your-photo.jpg' with your actual image path or URL -->
                             <img src="photo.jpeg" alt="Profile Photo" class="w-full h-full object-cover grayscale contrast-105 group-hover:grayscale-0 transition-all duration-500">
-                            
-                            <!-- Optional Status Badge Overlay -->
+
                             <div class="absolute bottom-4 left-4 z-10 flex items-center gap-2 bg-slate-900/80 backdrop-blur px-3 py-1.5 rounded-lg text-xs font-mono text-slate-200 border border-slate-700/50 pointer-events-none">
                                 <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Available for project
                             </div>
@@ -180,14 +181,13 @@
         <!-- ==================================================================== -->
         <section id="work" class="py-24 bg-white border-b border-slate-200">
             <div class="max-w-7xl mx-auto px-6">
-                
+
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Selected Works</span>
                         <h2 class="text-3xl sm:text-5xl font-bold font-heading text-slate-950 mt-1">PORTFOLIO SHOWCASE</h2>
                     </div>
 
-                    <!-- Category Filters -->
                     <div class="flex flex-wrap items-center gap-2" id="filter-buttons">
                         <button data-filter="all" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all bg-slate-900 text-white shadow-sm">All Works</button>
                         <button data-filter="characters" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900">Characters</button>
@@ -197,9 +197,7 @@
                     </div>
                 </div>
 
-                <!-- Gallery Cards Dynamic Grid -->
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolio-grid">
-                    <!-- Populated dynamically by JS in Block 8 -->
                 </div>
             </div>
         </section>
@@ -218,11 +216,9 @@
                 </div>
 
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-                    <!-- 3D Canvas viewport -->
                     <div class="lg:col-span-8 bg-slate-950 relative min-h-[400px] lg:min-h-[550px] flex items-center justify-center cursor-grab active:cursor-grabbing">
                         <div id="inspector-canvas-container" class="w-full h-full absolute inset-0"></div>
 
-                        <!-- Top Toolbar inside canvas -->
                         <div class="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none">
                             <span class="bg-slate-900/80 backdrop-blur px-3 py-1.5 rounded-lg text-xs font-mono text-slate-300 border border-slate-700/50">
                                 <i class="fa-solid fa-eye text-emerald-400 mr-1.5"></i> Live Viewer
@@ -234,9 +230,7 @@
                             </div>
                         </div>
 
-                        <!-- Bottom Controls HUD -->
                         <div class="absolute bottom-4 left-4 right-4 bg-slate-900/85 backdrop-blur border border-slate-800 rounded-xl p-3 flex flex-wrap items-center justify-between gap-4 pointer-events-auto">
-                            <!-- Shading Modes -->
                             <div class="flex items-center gap-1.5">
                                 <span class="text-xs font-mono text-slate-400 mr-2 uppercase tracking-wider hidden sm:inline">Render Mode:</span>
                                 <button id="mode-shaded" class="px-3 py-1.5 rounded-md text-xs font-medium bg-slate-700 text-white transition">Shaded</button>
@@ -244,7 +238,6 @@
                                 <button id="mode-normals" class="px-3 py-1.5 rounded-md text-xs font-medium bg-slate-800/80 text-slate-400 hover:text-white transition">Normals</button>
                             </div>
 
-                            <!-- Lighting & Material Color Toggles -->
                             <div class="flex items-center gap-2">
                                 <span class="text-xs font-mono text-slate-400 uppercase tracking-wider hidden sm:inline">Color:</span>
                                 <button data-color="#38bdf8" class="color-swatch w-6 h-6 rounded-full bg-sky-400 ring-2 ring-transparent hover:ring-white transition"></button>
@@ -255,7 +248,6 @@
                         </div>
                     </div>
 
-                    <!-- Inspector Specs Sidebar -->
                     <div class="lg:col-span-4 p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-200 bg-white">
                         <div>
                             <div class="flex items-center justify-between mb-4">
@@ -294,7 +286,7 @@
         <section id="about" class="py-24 bg-white border-b border-slate-200">
             <div class="max-w-7xl mx-auto px-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-                    
+
                     <div class="lg:col-span-6 space-y-6">
                         <span class="text-xs font-bold uppercase tracking-widest text-slate-400">About The Modeler</span>
                         <h2 class="text-3xl sm:text-5xl font-bold font-heading text-slate-950 leading-tight">
@@ -319,7 +311,6 @@
                         </div>
                     </div>
 
-                    <!-- Toolkit Skill Bars -->
                     <div class="lg:col-span-6 bg-slate-50 p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-sm space-y-6">
                         <h3 class="text-xl font-bold font-heading text-slate-900 mb-6 flex items-center justify-between">
                             <span>TOOLKIT PROFICIENCY</span>
@@ -383,7 +374,7 @@
         <section id="contact" class="py-24 bg-white">
             <div class="max-w-7xl mx-auto px-6">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-                    
+
                     <div class="lg:col-span-5 space-y-8">
                         <div>
                             <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Get In Touch</span>
@@ -404,26 +395,29 @@
                         </div>
                     </div>
 
-                    <!-- Contact Form -->
+                    <!-- Contact Form: EmailJS -->
                     <div class="lg:col-span-7 bg-slate-50 p-8 sm:p-10 rounded-2xl border border-slate-200">
                         <form id="contact-form" class="space-y-6">
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div class="space-y-2">
                                     <label class="text-xs font-bold uppercase tracking-wider text-slate-700" for="name">Your Name</label>
-                                    <input type="text" id="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white text-slate-900 text-sm">
+                                    <input type="text" id="name" name="name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white text-slate-900 text-sm">
                                 </div>
                                 <div class="space-y-2">
                                     <label class="text-xs font-bold uppercase tracking-wider text-slate-700" for="email">Email Address</label>
-                                    <input type="email" id="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white text-slate-900 text-sm">
+                                    <input type="email" id="email" name="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white text-slate-900 text-sm">
                                 </div>
                             </div>
+
                             <div class="space-y-2">
                                 <label class="text-xs font-bold uppercase tracking-wider text-slate-700" for="message">Project Details</label>
-                                <textarea id="message" rows="4" required placeholder="Describe your project, deadlines, and requirements..." class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white text-slate-900 text-sm"></textarea>
+                                <textarea id="message" name="message" rows="4" required placeholder="Describe your project, deadlines, and requirements..." class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900 bg-white text-slate-900 text-sm"></textarea>
                             </div>
-                            <button type="submit" class="w-full py-4 rounded-lg bg-slate-950 text-white font-bold text-xs uppercase tracking-wider hover:bg-slate-800 transition shadow-md">
+
+                            <button id="submit-btn" type="submit" class="w-full py-4 rounded-lg bg-slate-950 text-white font-bold text-xs uppercase tracking-wider hover:bg-slate-800 transition shadow-md">
                                 Send Message
                             </button>
+
                             <div id="form-status" class="hidden text-center text-xs font-semibold py-2"></div>
                         </form>
                     </div>
@@ -437,10 +431,10 @@
     <footer class="bg-slate-950 text-white py-12 border-t border-slate-800">
         <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
-                <div class="w-8 h-8 bg-white text-slate-950 font-heading font-bold text-sm flex items-center justify-center rounded">AV</div>
-                <span class="font-heading font-bold tracking-tight text-lg">ALEX VANCE</span>
+                <div class="w-8 h-8 bg-white text-slate-950 font-heading font-bold text-sm flex items-center justify-center rounded">RF</div>
+                <span class="font-heading font-bold tracking-tight text-lg">Muhammad Rizqi Fauzan Ramadhan</span>
             </div>
-            <p class="text-xs text-slate-500">&copy; <span id="year"></span> Alex Vance. All rights reserved.</p>
+            <p class="text-xs text-slate-500">&copy; <span id="year"></span> Rizqi Fauzan. All rights reserved.</p>
         </div>
     </footer>
 
@@ -456,29 +450,21 @@
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
+
             <div class="p-6 space-y-6">
-            <div class="rounded-xl overflow-hidden bg-slate-900 aspect-video relative flex items-center justify-center">
+                <div class="rounded-xl overflow-hidden bg-slate-900 aspect-video relative flex items-center justify-center">
+                    <img id="modal-image" src="" alt="Artwork detail" class="w-full h-full object-cover">
 
-                <!-- Image Preview -->
-                <img id="modal-image"
-                    src=""
-                    alt="Artwork detail"
-                    class="w-full h-full object-cover">
-
-                <!-- Video Preview -->
-                <video id="modal-video"
-                    class="hidden w-full h-full object-contain"
-                    controls
-                    playsinline>
-                </video>
-
-            </div>
+                    <video id="modal-video" class="hidden w-full h-full object-contain" controls playsinline>
+                    </video>
+                </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
                     <div class="md:col-span-2 space-y-4">
                         <h4 class="font-heading font-bold text-slate-900 text-lg">Overview</h4>
                         <p id="modal-description" class="text-sm text-slate-600 leading-relaxed">Detailed description...</p>
                     </div>
+
                     <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3 font-mono text-xs">
                         <h5 class="font-bold text-slate-900 font-heading text-sm mb-2">Technical Info</h5>
                         <div class="flex justify-between border-b border-slate-200 pb-2"><span class="text-slate-500">Software</span><span id="modal-software" class="font-semibold text-slate-800">-</span></div>
@@ -487,6 +473,7 @@
                     </div>
                 </div>
             </div>
+
             <div class="p-6 border-t border-slate-100 bg-slate-50 rounded-b-2xl flex justify-end">
                 <button id="modal-close-btn" class="px-6 py-2.5 rounded-lg bg-slate-900 text-white font-semibold text-xs uppercase tracking-wider hover:bg-slate-800 transition">Close Preview</button>
             </div>
@@ -495,14 +482,19 @@
 
     <!-- ==================================================================== -->
     <!-- [BLOCK 8: JAVASCRIPT LOGIC & THREE.JS ENGINES]                       -->
-    <!-- Edit items array, filter events, lightbox, and 3D scenes below       -->
     <!-- ==================================================================== -->
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
 
+        // EMAILJS INITIALIZATION
+        emailjs.init({
+            publicKey: "YOUR_PUBLIC_KEY"
+        });
+
         // 8.1 MOBILE MENU TOGGLE
         const mobileBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
+
         mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
 
         // 8.2 PORTFOLIO DATA ITEMS (EDIT YOUR WORKS HERE)
@@ -615,7 +607,7 @@
                 software: "Blender, Premiere Pro",
                 polys: "Eevee",
                 render: "Eevee",
-                format: "MP4"
+                format: "WEBM"
             },
             {
                 id: 10,
@@ -633,14 +625,19 @@
 
         // 8.3 RENDER GALLERY CARDS & FILTERS
         const grid = document.getElementById('portfolio-grid');
+
         function renderPortfolio(filter = 'all') {
             grid.innerHTML = '';
-            const filtered = filter === 'all' ? portfolioItems : portfolioItems.filter(item => item.category === filter);
+
+            const filtered = filter === 'all'
+                ? portfolioItems
+                : portfolioItems.filter(item => item.category === filter);
 
             filtered.forEach(item => {
                 const card = document.createElement('div');
                 card.className = "group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer";
                 card.onclick = () => openModal(item);
+
                 card.innerHTML = `
                     <div class="relative overflow-hidden aspect-4/3 bg-slate-100">
                         <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -664,20 +661,25 @@
                         </div>
                     </div>
                 `;
+
                 grid.appendChild(card);
             });
         }
+
         renderPortfolio();
 
         const filterBtns = document.querySelectorAll('.filter-btn');
+
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => {
                     b.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
                     b.classList.add('bg-slate-100', 'text-slate-600');
                 });
+
                 btn.classList.remove('bg-slate-100', 'text-slate-600');
                 btn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+
                 renderPortfolio(btn.getAttribute('data-filter'));
             });
         });
@@ -722,11 +724,53 @@
             modal.classList.add('hidden');
             document.body.style.overflow = 'auto';
         }
+
         document.getElementById('close-modal').onclick = closeModal;
         document.getElementById('modal-close-btn').onclick = closeModal;
 
-        // 8.5 THREE.JS ENGINE LOGIC
+        // 8.5 EMAILJS CONTACT FORM HANDLER
+        const contactForm = document.getElementById('contact-form');
+        const formStatus = document.getElementById('form-status');
+        const submitBtn = document.getElementById('submit-btn');
+
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+
+            formStatus.classList.remove('hidden', 'text-red-600', 'text-emerald-600');
+            formStatus.textContent = 'Sending your message...';
+
+            try {
+                await emailjs.sendForm(
+                    'YOUR_SERVICE_ID',
+                    'YOUR_TEMPLATE_ID',
+                    this
+                );
+
+                formStatus.textContent = 'Message sent successfully! Thank you for contacting me.';
+                formStatus.classList.remove('text-red-600');
+                formStatus.classList.add('text-emerald-600');
+
+                contactForm.reset();
+
+            } catch (error) {
+                console.error('EmailJS Error:', error);
+
+                formStatus.textContent = 'Failed to send message. Please try again.';
+                formStatus.classList.remove('text-emerald-600');
+                formStatus.classList.add('text-red-600');
+
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Send Message';
+            }
+        });
+
+        // 8.6 THREE.JS ENGINE LOGIC
         window.onload = function() {
+
             // HERO CANIC ANIMATION
             (function initHeroCanvas() {
                 const container = document.getElementById('hero-canvas-container');
@@ -755,32 +799,43 @@
 
                 const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
                 scene.add(ambientLight);
+
                 const pointLight1 = new THREE.PointLight(0x38bdf8, 2, 50);
                 pointLight1.position.set(5, 5, 5);
                 scene.add(pointLight1);
 
                 let isDragging = false;
                 let previousMousePosition = { x: 0, y: 0 };
+
                 container.addEventListener('mousedown', () => isDragging = true);
                 container.addEventListener('mouseup', () => isDragging = false);
+
                 container.addEventListener('mousemove', (e) => {
                     if (isDragging) {
-                        const deltaMove = { x: e.clientX - previousMousePosition.x, y: e.clientY - previousMousePosition.y };
+                        const deltaMove = {
+                            x: e.clientX - previousMousePosition.x,
+                            y: e.clientY - previousMousePosition.y
+                        };
+
                         coreMesh.rotation.y += deltaMove.x * 0.01;
                         coreMesh.rotation.x += deltaMove.y * 0.01;
                     }
+
                     previousMousePosition = { x: e.clientX, y: e.clientY };
                 });
 
                 function animate() {
                     requestAnimationFrame(animate);
+
                     if (!isDragging) {
                         coreMesh.rotation.y += 0.003;
                         coreMesh.rotation.x += 0.002;
                         innerMesh.rotation.y -= 0.005;
                     }
+
                     renderer.render(scene, camera);
                 }
+
                 animate();
 
                 window.addEventListener('resize', () => {
@@ -791,7 +846,6 @@
             })();
 
             // 3D INSPECTOR CANVAS
-// 3D INSPECTOR CANVAS
             (function initInspectorCanvas() {
                 const container = document.getElementById('inspector-canvas-container');
                 if (!container) return;
@@ -810,10 +864,9 @@
                 const controls = new THREE.OrbitControls(camera, renderer.domElement);
                 controls.enableDamping = true;
 
-                // Lighting (Crucial to prevent your model from rendering completely black)
                 const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
                 scene.add(ambientLight);
-                
+
                 const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.5);
                 dirLight1.position.set(5, 10, 7);
                 scene.add(dirLight1);
@@ -823,42 +876,40 @@
                 scene.add(dirLight2);
 
                 // Load Custom 3D Model (.glb / .gltf)
-// Load Custom 3D Model (.glb / .gltf)
                 let loadedModel = null;
                 const loader = new THREE.GLTFLoader();
-                
+
                 loader.load('Gundam.glb', (gltf) => {
                     loadedModel = gltf.scene;
                     scene.add(loadedModel);
-                    
-                    // 1. Calculate the bounding box of the loaded model
+
                     const box = new THREE.Box3().setFromObject(loadedModel);
                     const center = box.getCenter(new THREE.Vector3());
                     const size = box.getSize(new THREE.Vector3());
-                    
-                    // 2. Center the model at origin (0,0,0)
+
                     loadedModel.position.x = -center.x;
                     loadedModel.position.y = -center.y;
                     loadedModel.position.z = -center.z;
 
-                    // 3. Automatically scale it to fit nicely in view (target size around 2 units)
                     const maxDim = Math.max(size.x, size.y, size.z);
+
                     if (maxDim > 0) {
                         const scale = 2.0 / maxDim;
                         loadedModel.scale.set(scale, scale, scale);
                     }
 
                     console.log("Model loaded successfully. Size:", size);
+
                 }, (xhr) => {
-                    // Optional loading progress tracker
                     console.log((xhr.loaded / xhr.total * 100) + '% loaded');
+
                 }, (error) => {
                     console.error('An error occurred loading your 3D model:', error);
                 });
 
                 // Shading & Material Controls UI Handlers
                 const normalMat = new THREE.MeshNormalMaterial();
-                
+
                 document.getElementById('mode-shaded').onclick = () => {
                     if (loadedModel) {
                         loadedModel.traverse((child) => {
@@ -866,7 +917,7 @@
                         });
                     }
                 };
-                
+
                 document.getElementById('mode-wireframe').onclick = () => {
                     if (loadedModel) {
                         loadedModel.traverse((child) => {
@@ -886,6 +937,7 @@
                 document.querySelectorAll('.color-swatch').forEach(swatch => {
                     swatch.onclick = (e) => {
                         const hexColor = e.target.getAttribute('data-color');
+
                         if (loadedModel) {
                             loadedModel.traverse((child) => {
                                 if (child.isMesh && child.material && child.material.color) {
@@ -896,9 +948,9 @@
                     };
                 });
 
-                document.getElementById('reset-cam-btn').onclick = () => { 
-                    camera.position.set(0, 0, 5); 
-                    controls.reset(); 
+                document.getElementById('reset-cam-btn').onclick = () => {
+                    camera.position.set(0, 0, 5);
+                    controls.reset();
                 };
 
                 function animate() {
@@ -906,6 +958,7 @@
                     controls.update();
                     renderer.render(scene, camera);
                 }
+
                 animate();
 
                 window.addEventListener('resize', () => {
